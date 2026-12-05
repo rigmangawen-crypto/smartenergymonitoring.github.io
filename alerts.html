@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบตรวจเช็คไฟฟ้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css"><link rel="stylesheet" href="theme.css"><script src="theme.js"></script><link rel="stylesheet" href="fx.css"><script src="fx.js" defer></script>
+</head>
+<body data-page="alerts">
+<div class="app">
+  <aside id="side">
+    <div class="brand">
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#1448b8"/></linearGradient></defs><path d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="url(#lg)"/><path d="M35 14 20 35h10l-3 15 17-23H33z" fill="#fff"/></svg>
+      <div><b>ระบบตรวจเช็คไฟฟ้า</b><small>Electrical Monitoring System</small></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="sp"></div>
+    <nav><a href="#" id="logout"><svg class="i" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></svg>ออกจากระบบ</a></nav>
+  </aside>
+  <main>
+    <header>
+      <button class="menu" id="menu" aria-label="เมนู"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div><h1><span id="ptitle"></span><span class="demo" id="demo">รอข้อมูลจากบอร์ด</span></h1><p id="psub"></p></div>
+      <div class="hr">
+        <button class="bell" aria-label="แจ้งเตือน"><svg class="i" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button>
+        <div class="user"><div class="av" id="av">?</div><span id="uname">…</span></div>
+      </div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>

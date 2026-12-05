@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เข้าสู่ระบบ · ระบบตรวจเช็คไฟฟ้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10305f; --muted:#6482a8; --line:#d6e6fb; --field:#f3f8ff;
+  --blue:#1d63e0; --blue2:#3d8bff; --sky:#e9f4ff; --err:#d93a4a; --ok:#14a36b;
+  font-family:'Prompt','Noto Sans Thai','Sarabun',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{color:var(--ink);background:#cfe6ff;overflow-x:hidden}
+.scene{position:fixed;inset:0;z-index:0}
+.scene svg{width:100%;height:100%;display:block}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:#9fd0ff;top:-120px;left:-100px}
+.b2{width:360px;height:360px;background:#ffd9c4;right:-80px;bottom:10%;animation-delay:-6s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
+.wire{stroke-dasharray:6 26;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-64}}
+.win{animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+
+main{position:relative;z-index:1;min-height:100%;display:grid;place-items:center;padding:28px 16px}
+.card{width:min(100%,440px);background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.3);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.9);border-radius:28px;
+  padding:34px 34px 28px;box-shadow:0 30px 70px -20px rgba(29,99,224,.35),0 2px 0 rgba(255,255,255,.8) inset;
+  animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.98)}}
+.brand{text-align:center;margin-bottom:22px}
+.logo{width:68px;height:68px;margin:0 auto 12px;filter:drop-shadow(0 8px 18px rgba(29,99,224,.45));animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 8px 26px rgba(61,139,255,.85))}}
+.brand h1{font-size:1.45rem;font-weight:600;letter-spacing:.2px}
+.brand p{font-size:.85rem;color:var(--muted);font-weight:300}
+
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--sky);border-radius:14px;padding:4px;margin-bottom:22px}
+.tabs i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:11px;
+  box-shadow:0 4px 12px rgba(29,99,224,.15);transition:transform .35s cubic-bezier(.3,.9,.3,1)}
+.tabs.reg i{transform:translateX(100%)}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px;font-weight:500;font-size:.92rem;font-family:inherit;color:var(--muted);cursor:pointer;transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--blue)}
+
+form{display:none;gap:14px}
+form.on{display:grid;animation:fade .4s ease both}
+@keyframes fade{from{opacity:0;transform:translateX(10px)}}
+.f{position:relative}
+.f svg.ic{position:absolute;left:14px;top:50%;translate:0 -50%;width:19px;height:19px;stroke:#8aa7cd;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .2s}
+.f input{width:100%;height:50px;border:1.5px solid var(--line);background:var(--field);border-radius:14px;padding:0 44px;
+  font-weight:400;font-size:.95rem;font-family:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s}
+.f input::placeholder{color:#8fa8c8}
+.f input:focus{outline:0;border-color:var(--blue2);background:#fff;box-shadow:0 0 0 4px rgba(61,139,255,.15)}
+.f:focus-within svg.ic{stroke:var(--blue)}
+.f.bad input{border-color:var(--err)}
+.eye{position:absolute;right:6px;top:50%;translate:0 -50%;width:38px;height:38px;border:0;background:none;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.eye:hover{background:var(--sky)}
+.eye svg{width:19px;height:19px;stroke:#8aa7cd;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+.chk{display:flex;gap:8px;align-items:center;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--blue);width:16px;height:16px}
+a,.lnk{color:var(--blue);font-weight:500;text-decoration:none;cursor:pointer;background:none;border:0;font:inherit;font-size:inherit}
+a:hover,.lnk:hover{text-decoration:underline}
+.msg{min-height:20px;font-size:.84rem;text-align:center;color:var(--err);margin-top:-4px}
+.msg.ok{color:var(--ok)}
+.go{position:relative;overflow:hidden;height:52px;border:0;border-radius:14px;color:#fff;font-weight:600;font-size:1rem;font-family:inherit;cursor:pointer;
+  background:linear-gradient(135deg,#1d63e0,#3d8bff);box-shadow:0 12px 24px -8px rgba(29,99,224,.6);transition:transform .15s,box-shadow .2s}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s}
+.go:hover::after{transform:translateX(120%)}
+.go:hover{box-shadow:0 16px 30px -8px rgba(29,99,224,.7)}
+.go:active{transform:scale(.98)}
+.go:disabled{opacity:.7;cursor:wait}
+.go .sp{display:none;width:18px;height:18px;border:2.5px solid #fff5;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin:auto}
+.go.load .t{display:none}.go.load .sp{display:block}
+@keyframes spin{to{rotate:360deg}}
+.sw{text-align:center;font-size:.86rem;color:var(--muted);margin-top:18px}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(61,139,255,.5);outline-offset:2px;border-radius:8px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+@media(max-width:480px){.card{padding:28px 20px 22px;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<link rel="stylesheet" href="fx.css"><script src="fx.js" defer></script></head>
+<body>
+
+<!-- ฉากหลัง: เสาไฟฟ้า + เมืองยามเย็น (SVG วาดเอง ไม่ต้องใช้รูปภายนอก) -->
+<div class="scene" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <svg id="sc" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#bfe0ff"/><stop offset=".55" stop-color="#8fc0fa"/>
+        <stop offset=".85" stop-color="#cfd8ee"/><stop offset="1" stop-color="#ffd8c4"/>
+      </linearGradient>
+      <linearGradient id="city" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5f8fd0"/><stop offset="1" stop-color="#3d6db5"/>
+      </linearGradient>
+      <filter id="g"><feGaussianBlur stdDeviation="2.2"/></filter>
+    </defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <g id="city" fill="url(#city)" opacity=".75"></g>
+    <g id="towers" stroke="#2f5ea6" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"></g>
+    <g id="wires" fill="none"></g>
+  </svg>
+</div>
+
+<main>
+  <section class="card" aria-label="เข้าสู่ระบบ">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="โลโก้">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#1448b8"/></linearGradient></defs>
+        <path d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="url(#lg)"/>
+        <path d="M35 14 20 35h10l-3 15 17-23H33z" fill="#fff"/>
+      </svg>
+      <h1>ระบบตรวจเช็คไฟฟ้า</h1>
+      <p>Electrical Monitoring System</p>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist">
+      <i></i>
+      <button role="tab" id="tl" aria-selected="true" data-t="login">เข้าสู่ระบบ</button>
+      <button role="tab" id="tr" aria-selected="false" data-t="reg">สมัครสมาชิก</button>
+    </div>
+
+    <!-- เข้าสู่ระบบ -->
+    <form id="login" class="on" novalidate>
+      <div class="f">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <input name="identifier" type="email" placeholder="อีเมล" autocomplete="username" required>
+      </div>
+      <div class="f">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <input name="password" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" required>
+        <button type="button" class="eye" aria-label="แสดงรหัสผ่าน"></button>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" name="remember"> จดจำฉันไว้</label>
+        <a href="#" id="forgot">ลืมรหัสผ่าน?</a>
+      </div>
+      <div class="msg" role="alert"></div>
+      <button class="go"><span class="t">เข้าสู่ระบบ</span><span class="sp"></span></button>
+    </form>
+
+    <!-- สมัครสมาชิก -->
+    <form id="reg" novalidate>
+      <div class="f">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <input name="name" placeholder="ชื่อ - นามสกุล" autocomplete="name" required>
+      </div>
+      <div class="f">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+        <input name="email" type="email" placeholder="อีเมล" autocomplete="email" required>
+      </div>
+      <div class="f">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        <input name="phone" type="tel" inputmode="numeric" placeholder="เบอร์โทรศัพท์" autocomplete="tel" required>
+      </div>
+      <div class="f">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <input name="password" type="password" placeholder="รหัสผ่าน (อย่างน้อย 8 ตัว)" autocomplete="new-password" required>
+        <button type="button" class="eye" aria-label="แสดงรหัสผ่าน"></button>
+      </div>
+      <div class="f">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <input name="confirm" type="password" placeholder="ยืนยันรหัสผ่าน" autocomplete="new-password" required>
+        <button type="button" class="eye" aria-label="แสดงรหัสผ่าน"></button>
+      </div>
+      <div class="msg" role="alert"></div>
+      <button class="go"><span class="t">สมัครสมาชิก</span><span class="sp"></span></button>
+    </form>
+
+    <div id="me" style="display:none;text-align:center">
+      <h2 id="meName" style="font-size:1.25rem;font-weight:600;margin-bottom:6px"></h2>
+      <p id="meInfo" style="color:var(--muted);font-size:.9rem;margin-bottom:20px"></p>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:20px">เข้าสู่ระบบสำเร็จ หน้าแดชบอร์ดจะทำในขั้นต่อไป</p>
+      <button class="go" id="logout" style="width:100%">ออกจากระบบ</button>
+    </div>
+    <p class="sw" id="sw">ยังไม่มีบัญชี? <button class="lnk" data-t="reg">สมัครสมาชิก</button></p>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   ขั้นตอนเดียวที่ต้องทำ: วางค่า firebaseConfig ของคุณแทนค่าด้านล่าง
+   (Firebase Console > Project settings > Your apps > Web app)
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyDnlBwB5f_VNKMLiCw5mcaFRcvT-hailE0",
+  authDomain: "project-8f394.firebaseapp.com",
+  projectId: "project-8f394",
+  storageBucket: "project-8f394.firebasestorage.app",
+  messagingSenderId: "196367602864",
+  appId: "1:196367602864:web:595a50f82b93ca90019775"
+};
+</script>
+<script>
+
+/* ---------- วาดฉากหลัง ---------- */
+const NS='http://www.w3.org/2000/svg', $=s=>document.querySelector(s);
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+// ตึก
+let x=-20,seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+while(x<1460){const w=50+rnd()*70,h=120+rnd()*260;
+  el($('#city'),'rect',{x,y:900-h,width:w,height:h});
+  for(let i=0;i<5;i++)if(rnd()>.45)el($('#city'),'rect',{x:x+8+rnd()*(w-22),y:900-h+14+rnd()*(h-40),width:5,height:7,fill:'#fff2c8',class:'win',style:`animation-delay:${rnd()*4}s`});
+  x+=w+4}
+// เสาไฟฟ้า
+function pylon(cx,base,s){
+  const g=el($('#towers'),'g',{transform:`translate(${cx} ${base}) scale(${s})`});
+  const L=[[-70,0,-18,-330],[70,0,18,-330],[-18,-330,0,-380],[18,-330,0,-380]];
+  L.forEach(([a,b,c,d])=>el(g,'line',{x1:a,y1:b,x2:c,y2:d}));
+  [-300,-250].forEach((y,i)=>{const w=[110,85][i];el(g,'line',{x1:-w,y1:y,x2:w,y2:y})});
+  let ys=[0,-70,-140,-210,-290];
+  for(let i=0;i<4;i++){const y1=ys[i],y2=ys[i+1];const w1=70-(70-18)*(-y1/330),w2=70-(70-18)*(-y2/330);
+    el(g,'line',{x1:-w1,y1,x2:w2,y2});el(g,'line',{x1:w1,y1,x2:-w2,y2});el(g,'line',{x1:-w2,y1:y2,x2:w2,y2:y2})}
+  return [[-110,-300],[110,-300],[-85,-250],[85,-250]].map(([a,b])=>[cx+a*s,base+b*s]);
+}
+const P=[pylon(120,930,1.25),pylon(520,900,.55),pylon(1330,950,1.45)];
+// สายไฟวิ่ง
+for(let i=0;i<P.length-1;i++)for(let k=0;k<4;k++){
+  const [x1,y1]=P[i][k],[x2,y2]=P[i+1][k],mx=(x1+x2)/2,my=Math.max(y1,y2)+60;
+  const d=`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;
+  el($('#wires'),'path',{d,stroke:'#2f5ea6','stroke-width':1.6});
+  el($('#wires'),'path',{d,stroke:'#fff7c2','stroke-width':3,class:'wire',filter:'url(#g)',style:`animation-delay:${-k*.5}s`});
+}
+
+/* ---------- สลับแท็บ ---------- */
+const forms={login:$('#login'),reg:$('#reg')};
+function show(t){
+  for(const k in forms)forms[k].classList.toggle('on',k===t);
+  $('#tabs').classList.toggle('reg',t==='reg');
+  $('#tl').setAttribute('aria-selected',t==='login');$('#tr').setAttribute('aria-selected',t==='reg');
+  $('#sw').innerHTML=t==='login'?'ยังไม่มีบัญชี? <button class="lnk" data-t="reg">สมัครสมาชิก</button>':'มีบัญชีแล้ว? <button class="lnk" data-t="login">เข้าสู่ระบบ</button>';
+  history.replaceState(null,'','#'+t);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){e.preventDefault();show(b.dataset.t)}});
+if(location.hash==='#reg')show('reg');
+
+/* ---------- ตาดูรหัสผ่าน ---------- */
+const eyeOn='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const eyeOff='<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.5 7.5A17 17 0 0 0 2 12s4 7 10 7a9.5 9.5 0 0 0 4-.9"/></svg>';
+document.querySelectorAll('.eye').forEach(b=>{b.innerHTML=eyeOn;b.onclick=()=>{
+  const i=b.previousElementSibling,s=i.type==='password';i.type=s?'text':'password';b.innerHTML=s?eyeOff:eyeOn}});
+
+/* ---------- Firebase ---------- */
+const configured=!/YOUR_PROJECT|ใส่ค่า/.test(JSON.stringify(firebaseConfig));
+let auth,db;
+if(configured){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.languageCode='th'}
+const ERR={
+ 'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+ 'auth/user-not-found':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้ถูกใช้สมัครแล้ว',
+ 'auth/weak-password':'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร','auth/invalid-email':'รูปแบบอีเมลไม่ถูกต้อง',
+ 'auth/too-many-requests':'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้',
+ 'auth/user-disabled':'บัญชีนี้ถูกระงับ','auth/operation-not-allowed':'ยังไม่ได้เปิดใช้ Email/Password ใน Firebase Console',
+ 'auth/api-key-not-valid.-please-pass-a-valid-api-key.':'ค่า apiKey ไม่ถูกต้อง ตรวจค่า firebaseConfig อีกครั้ง'};
+const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+async function submit(form,build,run,okText){
+  const msg=form.querySelector('.msg'),btn=form.querySelector('.go');
+  form.querySelectorAll('.f').forEach(f=>f.classList.remove('bad'));
+  msg.textContent='';msg.className='msg';
+  const fail=(m,field)=>{msg.textContent=m;if(field)form.elements[field].closest('.f').classList.add('bad');
+    form.classList.remove('shake');void form.offsetWidth;form.classList.add('shake')};
+  if(!configured)return fail('ยังไม่ได้ใส่ firebaseConfig ที่ด้านบนของไฟล์ index.html');
+  const v=build(new FormData(form));
+  if(v.error)return fail(v.error,v.field);
+  btn.disabled=true;btn.classList.add('load');
+  try{await run(v.body);msg.textContent=okText;msg.className='msg ok'}
+  catch(err){console.error(err);fail(ERR[err.code]||'เกิดข้อผิดพลาด: '+(err.code||err.message))}
+  btn.disabled=false;btn.classList.remove('load');
+}
+
+forms.login.addEventListener('submit',e=>{e.preventDefault();
+  submit(e.target,f=>{
+    const email=f.get('identifier').trim(),password=f.get('password');
+    if(!emailRe.test(email))return{error:'กรุณากรอกอีเมลให้ถูกต้อง',field:'identifier'};
+    if(!password)return{error:'กรุณากรอกรหัสผ่าน',field:'password'};
+    return{body:{email,password,remember:f.get('remember')==='on'}}},
+  async({email,password,remember})=>{
+    try{await auth.setPersistence(remember?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION)}catch(_){}
+    await auth.signInWithEmailAndPassword(email,password)},'เข้าสู่ระบบสำเร็จ')});
+
+forms.reg.addEventListener('submit',e=>{e.preventDefault();
+  submit(e.target,f=>{
+    const name=f.get('name').trim(),email=f.get('email').trim(),phone=f.get('phone').replace(/[-\s]/g,''),password=f.get('password');
+    if(name.length<2)return{error:'กรุณากรอกชื่อ-นามสกุล',field:'name'};
+    if(!emailRe.test(email))return{error:'รูปแบบอีเมลไม่ถูกต้อง',field:'email'};
+    if(!/^0\d{8,9}$/.test(phone))return{error:'เบอร์โทรต้องขึ้นต้นด้วย 0 และมี 9-10 หลัก',field:'phone'};
+    if(password.length<8)return{error:'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร',field:'password'};
+    if(password!==f.get('confirm'))return{error:'รหัสผ่านสองช่องไม่ตรงกัน',field:'confirm'};
+    return{body:{name,email,phone,password}}},
+  async({name,email,phone,password})=>{
+    registering=true;
+    try{await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)}catch(_){}
+    const {user}=await auth.createUserWithEmailAndPassword(email,password);
+    await user.updateProfile({displayName:name});
+    // เก็บข้อมูลเสริมใน Firestore (ถ้ายังไม่ได้เปิด Firestore ระบบล็อกอินก็ยังใช้ได้ปกติ)
+    try{await db.collection('users').doc(user.uid).set({name,email,phone,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
+    catch(err){console.warn('บันทึก Firestore ไม่สำเร็จ (ไม่เป็นไร ถ้ายังไม่ได้เปิด Firestore):',err.code)}
+    registering=false;showUser(auth.currentUser)},'สมัครสำเร็จ กำลังพาไป…')});
+
+$('#forgot').onclick=async e=>{e.preventDefault();
+  const m=$('#login .msg'),email=$('#login [name=identifier]').value.trim();
+  m.className='msg';
+  if(!configured){m.textContent='ยังไม่ได้ใส่ firebaseConfig';return}
+  if(!emailRe.test(email)){m.textContent='กรอกอีเมลในช่องด้านบนก่อน แล้วกด "ลืมรหัสผ่าน?" อีกครั้ง';return}
+  try{await auth.sendPasswordResetEmail(email);m.className='msg ok';m.textContent='ส่งลิงก์รีเซ็ตรหัสผ่านไปที่อีเมลแล้ว (ตรวจในจดหมายขยะด้วย)'}
+  catch(err){m.textContent=ERR[err.code]||'ส่งอีเมลไม่สำเร็จ'}};
+
+/* ---------- แสดงผู้ใช้ที่ล็อกอินแล้ว / ออกจากระบบ ---------- */
+const hideOnLogin=['.tabs','#login','#reg','#sw'].map(s=>$(s));
+function showUser(u){
+  if(!u)return;
+  location.replace('dashboard.html');   // ล็อกอินสำเร็จ ไปหน้าแดชบอร์ด
+}
+function showForms(){
+  hideOnLogin.forEach(e=>e.style.display='');
+  $('#me').style.display='none';
+  show('login');
+}
+$('#logout').onclick=async()=>{await auth.signOut();showForms()};
+let registering=false;   // กันไม่ให้เปลี่ยนหน้าก่อนบันทึกข้อมูลสมัครเสร็จ
+if(configured)auth.onAuthStateChanged(u=>u?(registering||showUser(u)):showForms());
+else document.querySelector('#login .msg').textContent='ยังไม่ได้ใส่ firebaseConfig ที่ด้านบนของไฟล์ index.html';
+</script>
+</body>
+</html>

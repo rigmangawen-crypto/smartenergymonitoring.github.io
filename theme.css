@@ -1,0 +1,66 @@
+/* ===== theme.css : โหมดมืด + การเลือนเปลี่ยนหน้า ===== */
+html{background:var(--bg)}
+body{opacity:1!important}
+
+/* --- เลือนเปลี่ยนหน้า --- */
+main{animation:pgIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pgIn{from{opacity:0;translate:0 10px}}
+main{transition:opacity .17s ease,translate .17s ease}
+body.leaving main{opacity:0;translate:0 -6px}
+html.vt main{animation:none}
+@view-transition{navigation:auto}
+aside{view-transition-name:sidebar}
+::view-transition-group(sidebar){animation-duration:0s}
+::view-transition-old(root){animation:vtOut .16s ease both}
+::view-transition-new(root){animation:vtIn .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;translate:0 10px}}
+@media(prefers-reduced-motion:reduce){main,#view>*{animation:none!important}main{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* --- ตัวเลือกโหมดในหน้าตั้งค่า --- */
+.x-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px}
+.x-th{border:2px solid var(--line);background:transparent;border-radius:18px;padding:10px;text-align:left;color:var(--ink);display:grid;gap:10px;font-size:.92rem;font-weight:500;transition:border-color .2s,box-shadow .2s,transform .2s}
+.x-th:hover{transform:translateY(-2px)}
+.x-th.on{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(61,139,255,.16)}
+.x-th span.t{display:flex;align-items:center;gap:8px}.x-th svg{width:18px;height:18px}
+.pv{display:flex;height:76px;border-radius:12px;overflow:hidden;border:1px solid rgba(100,130,170,.25)}
+.pv i{width:24%;background:linear-gradient(180deg,#0c2d66,#081d45)}
+.pv b{flex:1;padding:9px;display:grid;gap:7px;align-content:start}
+.pv u{display:block;height:14px;border-radius:6px}
+.pv.l{background:#eef5ff}.pv.l u{background:#fff;box-shadow:0 2px 6px rgba(29,99,224,.15)}
+.pv.d{background:#0a1326}.pv.d u{background:#182a4a}
+.pv.l u:first-child{width:70%}.pv.d u:first-child{width:70%}
+
+/* --- โหมดมืด --- */
+:root[data-theme=dark]{--ink:#e7efff;--muted:#8da6cc;--line:#223559;--bg:#0a1326;--card:#122039;--card2:#182a4a;color-scheme:dark}
+[data-theme=dark] .card,[data-theme=dark] .x-tile,[data-theme=dark] .bell,[data-theme=dark] .user,[data-theme=dark] .menu{background:var(--card)}
+[data-theme=dark] .card{border-color:#1b2e52;box-shadow:0 12px 30px -16px rgba(0,0,0,.7)}
+[data-theme=dark] .x-tile,[data-theme=dark] .bell,[data-theme=dark] .user,[data-theme=dark] .menu{box-shadow:0 8px 22px -14px rgba(0,0,0,.7)}
+[data-theme=dark] aside{background:linear-gradient(180deg,#0a2152,#050f26)}
+[data-theme=dark] input,[data-theme=dark] select,[data-theme=dark] textarea{background:var(--card2);border-color:var(--line);color:var(--ink)}
+[data-theme=dark] ::placeholder{color:#6b83a9}
+[data-theme=dark] .tabs button,[data-theme=dark] .mini div,[data-theme=dark] .btn.l,[data-theme=dark] .x-meter{background:var(--card2)}
+[data-theme=dark] .btn.l{color:#8dbbff}
+[data-theme=dark] .x-more,[data-theme=dark] .tot,[data-theme=dark] .card h2 svg{color:#7fb2ff}
+[data-theme=dark] .pill{background:rgba(20,163,107,.2);color:#5fd9a6}
+[data-theme=dark] .pill.w{background:rgba(229,72,77,.2);color:#ff9094}
+[data-theme=dark] .x-prof .pill{background:#ffffff30;color:#fff}
+[data-theme=dark] .demo{background:rgba(240,138,28,.18);color:#ffc16e}
+[data-theme=dark] .demo.on{background:rgba(20,163,107,.2);color:#5fd9a6}
+[data-theme=dark] .demo.off{background:rgba(229,72,77,.2);color:#ff9094}
+[data-theme=dark] .dev .di{background:rgba(61,139,255,.16)}
+[data-theme=dark] .dev .di.w{background:rgba(240,138,28,.16)}
+[data-theme=dark] .x-al.r{background:rgba(229,72,77,.12);border-color:rgba(229,72,77,.32)}
+[data-theme=dark] .x-al.o{background:rgba(240,138,28,.12);border-color:rgba(240,138,28,.32)}
+[data-theme=dark] .x-al.g{background:rgba(20,163,107,.12);border-color:rgba(20,163,107,.32)}
+[data-theme=dark] .x-al.n{background:var(--card2);border-color:var(--line)}
+[data-theme=dark] .x-al.r b{color:#ff9094}
+[data-theme=dark] .donut svg circle:first-child{stroke:var(--line)}
+[data-theme=dark] .x-map{filter:brightness(.72) contrast(1.05)}
+[data-theme=dark] .toast{background:#2a3f68}
+[data-theme=dark] .pv.d{border-color:#2a3f68}
+
+/* --- แก้จุดเล็กๆ ของหน้าเดิม --- */
+.bell b[hidden],.bd[hidden]{display:none}      /* ป้ายตัวเลขแจ้งเตือนต้องซ่อนเมื่อเป็น 0 */
+.stat strong{display:block}.stat>div{min-width:0} /* ตัวเลขอยู่บรรทัดบน สถานะอยู่บรรทัดล่าง ไม่ล้นการ์ด */
+[data-theme=dark] .tabs button.on{background:var(--blue);color:#fff}

@@ -1,0 +1,17 @@
+// วางใน Firestore Database > Rules แล้วกด Publish
+// สำคัญ: คงกฎของ readings เดิมที่ให้ ESP32 เขียน / เว็บอ่านได้ไว้ตามเดิม (ไฟล์นี้ไม่ได้แก้ส่วนนั้น)
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, create, update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if false;
+    }
+    // ใหม่: เก็บข้อความจากหน้า "ติดต่อเรา"
+    match /users/{uid}/messages/{id} {
+      allow read, create: if request.auth != null && request.auth.uid == uid;
+    }
+    // ===== ใส่กฎ readings เดิมของคุณตรงนี้ =====
+    match /{document=**} { allow read, write: if false; }
+  }
+}

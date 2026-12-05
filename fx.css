@@ -1,0 +1,133 @@
+/* fx.css — ดีไซน์ใหม่: กระจกฝ้า + ออโรร่า + อนิเมชั่น + เครื่องเล่นเพลง */
+:root{--g2:#22d3ee;--g3:#8b5cf6}
+::selection{background:#3d8bff55}
+html{scroll-behavior:smooth}
+body{background:transparent!important}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:#3d8bff66;border-radius:9px}
+
+/* พื้นหลังออโรร่า + อนุภาค */
+.fx-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#eaf3ff,#f3efff 60%,#e6fbff)}
+[data-theme=dark] .fx-bg{background:linear-gradient(160deg,#050d1f,#0a1330 60%,#0d0a26)}
+.fx-bg i{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(90px);opacity:.5;animation:blob 24s ease-in-out infinite alternate}
+.fx-bg i:nth-child(1){background:#3d8bff;left:-14%;top:-18%}
+.fx-bg i:nth-child(2){background:#22d3ee;right:-18%;top:8%;animation-duration:30s;animation-delay:-9s}
+.fx-bg i:nth-child(3){background:#a78bfa;left:22%;bottom:-28%;animation-duration:36s;animation-delay:-15s}
+[data-theme=dark] .fx-bg i{opacity:.24}
+@keyframes blob{to{transform:translate(9vmax,6vmax) scale(1.25) rotate(40deg)}}
+#fxp{position:fixed;inset:0;width:100%!important;height:100%!important;z-index:-1;pointer-events:none}
+.fx-off .fx-bg i{animation-play-state:paused}.fx-off #fxp{display:none}
+
+/* แถบข้าง */
+aside{background:linear-gradient(200deg,#0b2a66,#0a1c4a 48%,#1a1253)!important}
+aside::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(320px 220px at 0 0,rgba(34,211,238,.28),transparent),radial-gradient(280px 280px at 100% 100%,rgba(139,92,246,.32),transparent);animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.45;transform:scale(1.08)}}
+.brand svg{animation:float 4s ease-in-out infinite}
+.brand svg path:last-of-type{animation:flick 3.2s infinite}
+@keyframes float{50%{translate:0 -4px}}
+@keyframes flick{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.35}50%{opacity:1}52%{opacity:.5}54%{opacity:1}}
+nav a:hover{transform:translateX(5px)}
+nav a.on{background:linear-gradient(120deg,var(--blue),var(--blue2),#8b5cf6,var(--blue))!important;background-size:260% 100%;animation:shift 7s linear infinite}
+@keyframes shift{to{background-position:260% 0}}
+nav a svg{transition:transform .3s}nav a:hover svg{transform:scale(1.2) rotate(-6deg)}
+
+/* หัวเรื่อง */
+header h1 #ptitle{background:linear-gradient(90deg,var(--ink),#1d63e0,#22d3ee,var(--ink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 9s linear infinite}
+.bell,.user,.menu{transition:transform .25s,box-shadow .25s}.bell:hover,.user:hover{transform:translateY(-2px) scale(1.04)}
+.bell:hover svg{animation:ring2 .6s}@keyframes ring2{25%{rotate:-18deg}75%{rotate:18deg}}
+
+/* การ์ดกระจกฝ้า */
+body[data-page] .card:not(.x-prof),body[data-page] .x-tile{
+  background-color:rgba(255,255,255,.66)!important;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  background-image:radial-gradient(420px circle at var(--mx,-300px) var(--my,-300px),rgba(61,139,255,.15),transparent 55%);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 40px -18px rgba(29,99,224,.35);
+  transition:transform .25s ease,box-shadow .3s,border-color .3s}
+:root[data-theme=dark] body[data-page] .card:not(.x-prof),:root[data-theme=dark] body[data-page] .x-tile{
+  background-color:rgba(16,30,58,.62)!important;border-color:rgba(130,170,255,.16);
+  background-image:radial-gradient(420px circle at var(--mx,-300px) var(--my,-300px),rgba(92,155,255,.2),transparent 55%)}
+body[data-page] .card:hover{box-shadow:0 18px 46px -16px rgba(29,99,224,.5)}
+.x-prof{box-shadow:0 18px 40px -16px rgba(29,99,224,.7);background:linear-gradient(120deg,#1d63e0,#3d8bff,#8b5cf6,#1d63e0)!important;background-size:260% 100%;animation:shift 12s linear infinite,up .55s both}
+.x-big{animation:float 3.5s ease-in-out infinite}
+.ic,.x-ic{position:relative;box-shadow:0 8px 18px -6px currentColor}
+.ic::after{content:"";position:absolute;inset:0;border-radius:50%;animation:ring 2.6s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(61,139,255,.55)}100%{box-shadow:0 0 0 16px rgba(61,139,255,0)}}
+.stat:nth-child(2) .ic::after{animation-delay:.5s}.stat:nth-child(3) .ic::after{animation-delay:1s}.stat:nth-child(4) .ic::after{animation-delay:1.5s}
+.card h2 svg{animation:float 3s ease-in-out infinite}
+.bars i{box-shadow:0 0 14px -2px rgba(61,139,255,.65)}.bars i.now{box-shadow:0 0 16px rgba(240,138,28,.8)}
+.x-meter i{box-shadow:0 0 12px rgba(61,139,255,.7)}
+.dev,.x-ci,.x-al{transition:transform .25s,background .25s}.dev:hover,.x-ci:hover{transform:translateX(5px)}.x-al:hover{transform:translateY(-2px)}
+tr{transition:background .2s}tbody tr:hover{background:rgba(61,139,255,.08)}
+.pill.w{animation:blink 1.8s infinite}@keyframes blink{50%{opacity:.55}}
+
+/* ปุ่ม + ช่องกรอก */
+.btn{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 10px 22px -10px rgba(29,99,224,.9);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(29,99,224,.95)}.btn:active{transform:scale(.96)}
+.btn.r{background:linear-gradient(135deg,#e5484d,#ff7a7e)}.btn.l{background:var(--bg);box-shadow:none}.btn.g{background:#06c755}
+.rp{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(3);opacity:0}}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#3d8bff;box-shadow:0 0 0 4px rgba(61,139,255,.2)}
+input,select,textarea{transition:box-shadow .2s,border-color .2s}
+.x-th:hover{box-shadow:0 10px 24px -12px #3d8bff}
+
+/* เครื่องเล่นเพลง */
+.fxm{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:.84rem}
+.fxm-d{width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,#1d63e0,#8b5cf6);display:flex;gap:3px;align-items:flex-end;justify-content:center;padding:15px 0;box-shadow:0 10px 26px -6px rgba(61,139,255,.8);transition:transform .2s}
+.fxm-d:hover{transform:scale(1.1)}
+.fxm-d i{width:4px;height:8px;background:#fff;border-radius:2px}
+.fxm.pl .fxm-d i{animation:eq .9s ease-in-out infinite alternate}
+.fxm.pl .fxm-d i:nth-child(2){animation-delay:-.3s}.fxm.pl .fxm-d i:nth-child(3){animation-delay:-.6s}.fxm.pl .fxm-d i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{to{height:22px}}
+.fxm.pl .fxm-d{animation:spinring 3s linear infinite}
+@keyframes spinring{50%{box-shadow:0 10px 30px -2px rgba(34,211,238,.9)}}
+.fxm-p{width:290px;max-width:calc(100vw - 36px);background:rgba(255,255,255,.82);color:var(--ink);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #fff;border-radius:20px;padding:14px;box-shadow:0 20px 50px -16px rgba(20,60,160,.5);display:none;gap:10px;flex-direction:column}
+[data-theme=dark] .fxm-p{background:rgba(14,26,52,.86);border-color:rgba(130,170,255,.2)}
+.fxm.open .fxm-p{display:flex;animation:up .35s both}
+.fxm-t{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fxm-s{height:6px;border-radius:9px;background:var(--line);cursor:pointer;overflow:hidden}.fxm-s i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#8b5cf6)}
+.fxm-c{display:flex;align-items:center;gap:6px}
+.fxm-c button,.fxm-i button{border:0;background:var(--bg);color:var(--blue);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
+.fxm-c button:hover{transform:scale(1.12)}.fxm-c #fxpl{background:linear-gradient(135deg,#1d63e0,#22b8ff);color:#fff;width:40px;height:40px}
+.fxm-c input[type=range]{flex:1;min-width:0;padding:0;height:4px;box-shadow:none;accent-color:#3d8bff}
+.fxm-l{max-height:150px;overflow:auto;display:grid;gap:4px}
+.fxm-i{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer}.fxm-i:hover{background:rgba(61,139,255,.1)}
+.fxm-i.on{background:rgba(61,139,255,.18);font-weight:500}.fxm-i span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxm-i button{width:24px;height:24px;font-size:1rem;background:transparent;color:var(--muted)}
+.fxm-h{color:var(--muted);font-size:.76rem;line-height:1.5}
+@media(max-width:900px){.fxm{bottom:14px;right:12px}}
+@media(prefers-reduced-motion:reduce){.fx-bg i,aside::after,.brand svg,.ic::after,nav a.on,.x-prof,#ptitle,.card h2 svg,.fxm-d i{animation:none!important}}
+
+/* ตั้งค่าเพิ่มเติม */
+.x-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}.x-row:last-of-type{border:0}
+.x-row small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+.x-sw{appearance:none;-webkit-appearance:none;width:46px!important;height:26px;padding:0!important;border:0!important;border-radius:99px;background:#b7c8e2;position:relative;cursor:pointer;flex:none;transition:background .25s}
+.x-sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0003;transition:left .25s}
+.x-sw:checked{background:var(--blue)}.x-sw:checked::after{left:23px}
+.x-cl{display:flex;gap:10px;flex-wrap:wrap}.x-cl button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--line);transition:transform .2s}
+.x-cl button:hover{transform:scale(1.15)}.x-cl button.on{border-color:var(--ink)}
+.x-bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.x-bt .btn{padding:9px 16px;font-size:.86rem}
+body.compact .card{padding:14px 16px}body.compact .dev,body.compact .x-ci{padding-top:6px;padding-bottom:6px}body.compact main{padding-top:14px}
+
+/* ===== โทนสีสบายตา: ลดความสดจัด/ความจ้า เพิ่มความอ่อนนุ่ม ===== */
+:root{--ink:#22395c;--muted:#6d819c;--line:#e3eaf4;--bg:#f1f5fa;--blue:#3f6fd8;--blue2:#6b97e8;--ok:#2fa77a;--warn:#df9a40;--err:#d9595e}
+:root[data-theme=dark]{--ink:#dde6f4;--muted:#92a4c0;--line:#26344f;--bg:#0f1727;--card:#162033;--card2:#1c2940}
+.fx-bg{background:linear-gradient(160deg,#f3f6fb,#f6f3fa 60%,#eef7f8)}
+:root[data-theme=dark] .fx-bg{background:linear-gradient(160deg,#0b1220,#0f1628 60%,#120f22)}
+.fx-bg i{opacity:.26}.fx-bg i:nth-child(1){background:#8fb3f0}.fx-bg i:nth-child(2){background:#9fdce6}.fx-bg i:nth-child(3){background:#c3b5ef}
+:root[data-theme=dark] .fx-bg i{opacity:.13}
+aside{background:linear-gradient(200deg,#1b2d52,#13203d 50%,#1a1840)!important}
+aside::after{opacity:.5}
+body[data-page] .card:not(.x-prof),body[data-page] .x-tile{background-color:rgba(255,255,255,.8)!important;box-shadow:0 10px 30px -18px rgba(40,70,130,.3);border-color:rgba(255,255,255,.9)}
+body[data-page] .card:hover{box-shadow:0 14px 34px -18px rgba(40,70,130,.4)}
+:root[data-theme=dark] body[data-page] .card:not(.x-prof),:root[data-theme=dark] body[data-page] .x-tile{background-color:rgba(22,32,51,.8)!important;border-color:rgba(130,160,210,.14)}
+.x-prof{background:linear-gradient(120deg,var(--blue),var(--blue2),#8a7bd8,var(--blue))!important;background-size:260% 100%;box-shadow:0 14px 30px -18px var(--blue)}
+nav a.on{background:linear-gradient(120deg,var(--blue),var(--blue2),#8a7bd8,var(--blue))!important;background-size:260% 100%}
+.btn{box-shadow:0 8px 18px -10px var(--blue)}.btn:hover{box-shadow:0 12px 22px -10px var(--blue)}
+.btn.r{background:linear-gradient(135deg,#d9595e,#ec8a8e)}
+.fxm-d{background:linear-gradient(135deg,var(--blue),#8a7bd8);box-shadow:0 8px 20px -8px var(--blue)}
+.ic,.x-ic,.x-ai{filter:saturate(.78);box-shadow:0 6px 14px -8px currentColor}
+.bars i{background:linear-gradient(180deg,var(--blue2),var(--blue));box-shadow:0 0 10px -4px var(--blue)}
+.bars i.now{background:linear-gradient(180deg,#f0c98a,#df9a40);box-shadow:none}
+.x-meter i{background:linear-gradient(90deg,var(--blue2),var(--blue));box-shadow:none}
+.tabs button.on,.btn.l{box-shadow:none}
+header h1 #ptitle{background-image:linear-gradient(90deg,var(--ink),var(--blue),#5fb7c7,var(--ink))}
+/* โหมดถนอมสายตา: ฟิลเตอร์โทนอุ่น */
+body.warm::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:rgba(255,165,60,.1);mix-blend-mode:multiply}
